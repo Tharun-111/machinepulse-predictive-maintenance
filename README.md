@@ -4,6 +4,17 @@ An interactive data science portfolio project for screening industrial sensor re
 
 This is an educational prototype, **not a certified maintenance system**. The input benchmark is synthetic; the target indicates whether a failure is present for the same record. There is no prediction horizon, machine history or timestamp. The model does not predict remaining useful life, future failures or downtime. A low score is never evidence that a machine is safe.
 
+## Live demo
+
+[Open MachinePulse](https://tharun-machinepulse.onrender.com/) — free-tier hosting; the first model load after inactivity can take a minute or more. Use sample or fictional records only.
+
+## Sustainability alignment
+
+- [SDG 9 — Industry, Innovation and Infrastructure](https://sdgs.un.org/goals/goal9): maintenance-risk screening is an example of analytics to support resilient, resource-efficient production.
+- [SDG 12 — Responsible Consumption and Production](https://sdgs.un.org/goals/goal12): better prioritization of maintenance could help prevent unnecessary replacement or material waste.
+
+These are intended use cases, not measured environmental outcomes. Actual impact would require a site-specific pilot, real telemetry and a comparison of waste, downtime and resource use against a baseline.
+
 ## Quick start
 Python 3.12 recommended.
 
