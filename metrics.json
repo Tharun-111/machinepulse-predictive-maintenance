@@ -1,0 +1,76 @@
+{
+  "dataset_rows": 10000,
+  "data_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "failure_count": 339,
+  "selected_model": "Random forest",
+  "splits": {
+    "train": {
+      "rows": 7000,
+      "failures": 278
+    },
+    "validation": {
+      "rows": 1500,
+      "failures": 32
+    },
+    "test": {
+      "rows": 1500,
+      "failures": 29
+    }
+  },
+  "validation": {
+    "Logistic regression": {
+      "average_precision": 0.3950933270472913,
+      "roc_auc": 0.9122530653950953,
+      "balanced_accuracy": 0.8080296321525886,
+      "precision": 0.2625,
+      "recall": 0.65625,
+      "f2": 0.5048076923076923,
+      "threshold": 0.55,
+      "tn": 1409,
+      "fp": 59,
+      "fn": 11,
+      "tp": 21
+    },
+    "Random forest": {
+      "average_precision": 0.8376037655745205,
+      "roc_auc": 0.9876106948228883,
+      "balanced_accuracy": 0.875,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f2": 0.7894736842105263,
+      "threshold": 0.47500000000000003,
+      "tn": 1468,
+      "fp": 0,
+      "fn": 8,
+      "tp": 24
+    }
+  },
+  "test": {
+    "Random forest": {
+      "average_precision": 0.7894452926179012,
+      "roc_auc": 0.9709088351813218,
+      "balanced_accuracy": 0.8620689655172413,
+      "precision": 1.0,
+      "recall": 0.7241379310344828,
+      "f2": 0.7664233576642335,
+      "threshold": 0.47500000000000003,
+      "tn": 1471,
+      "fp": 0,
+      "fn": 8,
+      "tp": 21
+    },
+    "Prior-only baseline": {
+      "average_precision": 0.019333333333333334,
+      "roc_auc": 0.5,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f2": 0.0,
+      "threshold": 0.5,
+      "tn": 1471,
+      "fp": 0,
+      "fn": 29,
+      "tp": 0
+    }
+  }
+}
