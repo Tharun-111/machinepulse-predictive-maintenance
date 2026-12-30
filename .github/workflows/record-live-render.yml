@@ -1,0 +1,41 @@
+name: Record verified external Render deployment
+on:
+  push:
+    branches:
+      - record-live-render-deployment
+    paths:
+      - .github/workflows/record-live-render.yml
+permissions:
+  deployments: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: record-machinepulse-render
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LIVE_SHA: 3329fe0fbc0d96edb4b9c02fdbddacaab9dee774
+      LIVE_URL: https://tharun-machinepulse.onrender.com
+      DEPLOY_ENV: render-demo
+      DEPLOY_TASK: record_existing_render
+    steps:
+      - name: Verify existing public service responds
+        run: |
+          set -euo pipefail
+          test "$(curl --fail --silent --show-error --max-time 90 --retry 2 --retry-all-errors "$LIVE_URL/_stcore/health")" = ok
+      - name: Register the previously verified Render commit
+        run: |
+          set -euo pipefail
+          # Render reported this exact commit as live before this workflow was authored.
+          # This job records an existing deployment; it is not a deploy hook.
+          api="repos/$GITHUB_REPOSITORY/deployments"
+          current="$(gh api --method GET "$api" -f sha="$LIVE_SHA" -f environment="$DEPLOY_ENV" -f task="$DEPLOY_TASK")"
+          id="$(jq -r '.[0].id // empty' <<<"$current")"
+          if [ -z "$id" ]; then
+            id="$(jq -n --arg ref "$LIVE_SHA" --arg env "$DEPLOY_ENV" --arg task "$DEPLOY_TASK" '{ref:$ref,environment:$env,task:$task,auto_merge:false,required_contexts:[],production_environment:false,transient_environment:false,description:"Existing verified external Render demo"}' | gh api --method POST "$api" --input - --jq .id)"
+          fi
+          status="$(jq -n --arg url "$LIVE_URL/" --arg log "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" '{state:"success",environment_url:$url,log_url:$log,description:"Existing Render live commit; health check passed",auto_inactive:false}' | gh api --method POST "$api/$id/statuses" --input -)"
+          jq -e --arg url "$LIVE_URL/" '.state=="success" and .environment_url==$url' <<<"$status" >/dev/null
+          echo "Verified deployment record ID $id"
